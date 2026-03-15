@@ -1,0 +1,65 @@
+{
+  "project": "insight-engine",
+  "version": "1.0.0",
+  "catalog": "insight_engine",
+  "schemas": {
+    "bronze": "bronze",
+    "silver": "silver",
+    "gold": "gold",
+    "features": "features",
+    "evaluation": "evaluation",
+    "monitoring": "monitoring"
+  },
+  "tables": {
+    "bronze": [
+      "raw_documents",
+      "raw_slack_messages",
+      "raw_github_repos",
+      "raw_jira_tickets",
+      "raw_metadata"
+    ],
+    "silver": [
+      "documents",
+      "document_chunks",
+      "enriched_metadata",
+      "conversations"
+    ],
+    "gold": [
+      "document_embeddings",
+      "metadata_embeddings",
+      "knowledge_graph"
+    ],
+    "features": [
+      "document_features",
+      "query_features",
+      "retrieval_training"
+    ],
+    "evaluation": [
+      "rag_evaluations",
+      "eval_summaries"
+    ],
+    "monitoring": [
+      "query_logs",
+      "system_metrics",
+      "agent_tool_usage"
+    ]
+  },
+  "embedding": {
+    "model": "databricks-bge-large-en",
+    "dim": 1024,
+    "version": "v1.0"
+  },
+  "llm": {
+    "endpoint": "databricks-meta-llama-3-1-70b-instruct",
+    "temperature": 0.1
+  },
+  "rag": {
+    "top_k": 5,
+    "chunk_size": 512,
+    "chunk_overlap": 64
+  },
+  "monitoring": {
+    "latency_p95_threshold_ms": 2000,
+    "min_retrieval_precision": 0.6
+  }
+}
